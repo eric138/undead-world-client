@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
@@ -52,7 +53,12 @@ const Header = () => {
             <MenuItem onClick={handleClose}>My account</MenuItem>
             <MenuItem onClick={handleClose}>Logout</MenuItem>
           </Menu>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+          <Typography
+            variant="h6"
+            component={RouterLink}   // MUI lets you swap the root element
+            to="/"
+            sx={{ color: 'inherit', textDecoration: 'none', flexGrow: 1 }}
+          >
             Undead World
           </Typography>
           <Button color="inherit">Profile</Button>
