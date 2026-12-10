@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link as RouterLink } from 'react-router-dom';
 import { logout } from '../store/authSlice.js';
 
-const HomeView = () => {
+const GameView = () => {
   const dispatch = useDispatch();
   const { user, isAuthenticated } = useSelector((state) => state.auth);
 
@@ -41,4 +41,4 @@ const HomeView = () => {
   );
 };
 
-export default HomeView;
+export default GameView;
