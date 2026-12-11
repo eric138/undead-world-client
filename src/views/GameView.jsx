@@ -1,10 +1,8 @@
 import { Typography, Container, Button, Stack } from '@mui/material';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { Link as RouterLink } from 'react-router-dom';
-import { logout } from '../store/authSlice.js';
 
 const GameView = () => {
-  const dispatch = useDispatch();
   const { user, isAuthenticated } = useSelector((state) => state.auth);
 
   return (
@@ -16,14 +14,6 @@ const GameView = () => {
             <Typography variant="body1">
               Welcome back, {user?.character_name}. The dead missed you.
             </Typography>
-            <Button
-              variant="outlined"
-              color="secondary"
-              onClick={() => dispatch(logout())}
-              sx={{ alignSelf: 'flex-start' }}
-            >
-              Log out
-            </Button>
           </>
         ) : (
           <>
