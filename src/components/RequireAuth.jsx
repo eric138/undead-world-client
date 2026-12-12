@@ -10,10 +10,10 @@ const RequireAuth = ({ children }) => {
   const { user } = useSelector((state) => state.auth);
 
   useEffect(() => {
-    if (getToken() && !user) {
-      dispatch(fetchMe());
-    }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps — run once at mount
+  if (getToken() && !user) {
+    dispatch(fetchMe());
+  }
+}, [dispatch, user]);
 
   if (!getToken()) {
     return <Navigate to='/login' replace />;

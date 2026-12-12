@@ -12,7 +12,7 @@ import { getToken } from './api/client.js';
 
 const App = () => {
   const dispatch = useDispatch();
-  const { isAuthenticated, user } = useSelector((state) => state.auth);
+  const { user } = useSelector((state) => state.auth);
   const [chatOpen, setChatOpen] = useState(false);
 
   useEffect(() => {
@@ -21,7 +21,7 @@ const App = () => {
     if (getToken() && !user) {
       dispatch(fetchMe());
     }
-  }, []); // run once at boot
+  }, [dispatch, user]); // run once at boot
 
   return (
     <>

@@ -53,7 +53,7 @@ const ChatDrawer = ({ open, onClose }) => {
     };
     load();
     return () => controller.abort();
-  }, [open]);
+  }, [open, dispatch]);
 
   // Live messages while open
   useEffect(() => {
